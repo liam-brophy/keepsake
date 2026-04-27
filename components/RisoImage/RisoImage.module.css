@@ -1,0 +1,25 @@
+/*
+  RisoImage — wrapper that enables optional duotone/color overlay via CSS.
+  The overlay is implemented as a pseudo-element so it composites over the image
+  without touching the DOM. Set --riso-overlay to a color to activate it.
+*/
+.wrapper {
+  position: relative;
+  display: inline-block;
+  /* Needed so the ::after pseudo-element clips to the image bounds */
+  overflow: hidden;
+}
+
+.image {
+  display: block;
+}
+
+/* The color overlay — only visible when data-overlay="true" is set */
+.wrapper[data-overlay='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--riso-overlay);
+  mix-blend-mode: var(--riso-mix, multiply);
+  pointer-events: none;
+}

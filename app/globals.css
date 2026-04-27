@@ -1,0 +1,153 @@
+/* ─── Reset ──────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+img, video, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+/* ─── Custom Properties ──────────────────────────────────────────────────── */
+:root {
+  /* ── Fonts ── */
+  /* next/font injects --font-cormorant and --font-dm-sans via className on <html> */
+  --font-serif: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  --font-sans:  var(--font-dm-sans), 'DM Sans', system-ui, sans-serif;
+  --font-mono:  monospace;
+
+  /* ── Riso ink palette ── */
+  --color-bg:           #faf9f4;
+  --color-text:         #1a1a18;
+  --color-surface:      #f0ede3;
+  --color-border:       #d0ccc0;
+
+  /* Greens */
+  --color-green-dark:   #1b2d23;   /* dark forest — footer bg, heavy text */
+  --color-green-mid:    #2d6a4f;   /* mid — borders, secondary accents */
+  --color-green-vivid:  #40916c;   /* riso green — header gradient start */
+  --color-green-light:  #b7e4c7;   /* pale — hover tints */
+
+  /* Yellows */
+  --color-yellow:       #e9f53e;   /* riso yellow — header gradient end, buttons */
+  --color-yellow-warm:  #d4e330;   /* slightly deeper yellow */
+
+  /* Gradients — color bleeds up from bottom, fades to white at top */
+  --grad-green:  linear-gradient(to top, var(--color-green-vivid) 0%, #ffffff 100%);
+  --grad-yellow: linear-gradient(to top, var(--color-yellow) 0%, #ffffff 100%);
+  --grad-green-subtle:  linear-gradient(to top, var(--color-green-light) 0%, #ffffff 100%);
+  --grad-yellow-subtle: linear-gradient(to top, #f0f7a0 0%, #ffffff 100%);
+
+  /* ── Spacing scale ── */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* ── Type scale ── */
+  --text-xs:   0.72rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.5rem;
+  --text-3xl:  2rem;
+  --text-4xl:  2.75rem;
+  --text-5xl:  4rem;
+
+  /* ── Layout ── */
+  --max-width:       1280px;
+  --gutter:          var(--space-6);
+  --bottom-bar-h:    3rem;   /* height of the fixed bottom nav bar */
+
+  /* ── Transitions ── */
+  --transition-base: 120ms ease;
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────────── */
+html {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  /* Prevent fixed bottom bar from overlapping content */
+  padding-bottom: var(--bottom-bar-h);
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  color: inherit;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  line-height: 1.15;
+}
+
+/* ─── Shared pill button ─────────────────────────────────────────────────
+   Apply .btn-pill to any <button> or <a> for the hand-stamped pill look.
+   ──────────────────────────────────────────────────────────────────────── */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.55em 1.4em;
+  border-radius: 999px;
+  border: 2px solid var(--color-green-dark);
+  background: var(--color-yellow);
+  color: var(--color-green-dark);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  /* Offset shadow gives the hand-stamped / letterpress feel */
+  box-shadow: 2px 3px 0 var(--color-green-dark);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.btn-pill:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 2px 0 var(--color-green-dark);
+}
+
+.btn-pill:active {
+  transform: translate(2px, 3px);
+  box-shadow: none;
+}
+
+/* Inverted variant — dark fill, yellow text */
+.btn-pill-dark {
+  background: var(--color-green-dark);
+  color: var(--color-yellow);
+  border-color: var(--color-green-dark);
+  box-shadow: 2px 3px 0 var(--color-green-mid);
+}
+
+.btn-pill-dark:hover {
+  box-shadow: 1px 2px 0 var(--color-green-mid);
+}
